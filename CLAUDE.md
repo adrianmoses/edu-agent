@@ -326,8 +326,6 @@ The core loop (`CoreLoop`, `SkillSelector`, `LearnerStateManager`) remains domai
 
 ## Pedagogical Principles Encoded
 
-From OPENAI_APPROACH.md and ANTHROPIC_APPROACH.md:
-
 1. **Ask-before-tell**: Prompts in `generate.prompts.ts` emphasize Socratic questioning
 2. **Tight feedback loops**: Every task → immediate evaluation → state update
 3. **Minimal hints**: `EvalResult.oneHint` provides next step, not full solution
