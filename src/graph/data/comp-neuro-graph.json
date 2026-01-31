@@ -1,0 +1,296 @@
+{
+  "metadata": {
+    "domain": "computational-neuroscience",
+    "version": "1.0.0",
+    "createdAt": "2026-01-30"
+  },
+  "nodes": [
+    {
+      "id": "basic-electrophysics",
+      "title": "Basic Electrophysics",
+      "description": "Fundamental electrical concepts applied to neurons",
+      "suggestedPrereqs": [],
+      "leadsTo": ["membrane-dynamics", "numerical-methods-intro"],
+      "difficulty": 1,
+      "resources": {
+        "exercises": ["ohms-law-for-membranes", "capacitance-concept", "dimensional-analysis"]
+      },
+      "wbeRelevance": "core"
+    },
+    {
+      "id": "membrane-time-constant",
+      "title": "Membrane Time Constant",
+      "description": "RC time constant in neuronal membranes",
+      "suggestedPrereqs": ["basic-electrophysics"],
+      "leadsTo": ["membrane-dynamics", "passive-properties"],
+      "difficulty": 2,
+      "resources": {
+        "exercises": ["time-constant-calculation", "time-constant-interpretation"]
+      },
+      "wbeRelevance": "core"
+    },
+    {
+      "id": "membrane-dynamics",
+      "title": "Membrane Dynamics",
+      "description": "Differential equations governing membrane potential",
+      "suggestedPrereqs": ["membrane-time-constant"],
+      "leadsTo": ["spiking-neurons", "synaptic-dynamics"],
+      "difficulty": 3,
+      "resources": {
+        "exercises": ["membrane-differential-equation", "steady-state-voltage", "exponential-decay-pattern"]
+      },
+      "wbeRelevance": "core",
+      "computationalCost": "low"
+    },
+    {
+      "id": "passive-properties",
+      "title": "Passive Membrane Properties",
+      "description": "Subthreshold behavior of neurons",
+      "suggestedPrereqs": ["membrane-dynamics"],
+      "leadsTo": ["spiking-neurons"],
+      "difficulty": 3,
+      "resources": {
+        "exercises": ["voltage-clamp-analysis", "current-clamp-analysis", "subthreshold-integration"]
+      },
+      "wbeRelevance": "core"
+    },
+    {
+      "id": "spiking-neurons",
+      "title": "Spiking Neuron Models",
+      "description": "Action potential generation and integrate-and-fire models",
+      "suggestedPrereqs": ["passive-properties"],
+      "leadsTo": ["spike-statistics", "fi-curves", "wbe-neuron-models"],
+      "difficulty": 3,
+      "resources": {
+        "exercises": ["lif-model-implementation", "threshold-detection", "reset-mechanism", "refractory-period"]
+      },
+      "wbeRelevance": "core",
+      "computationalCost": "medium"
+    },
+    {
+      "id": "fi-curves",
+      "title": "Firing Rate Curves",
+      "description": "Relationship between input current and firing rate",
+      "suggestedPrereqs": ["spiking-neurons"],
+      "leadsTo": ["neural-coding", "wbe-scaling"],
+      "difficulty": 4,
+      "resources": {
+        "exercises": ["fi-curve-derivation", "rheobase-calculation", "gain-modulation"]
+      },
+      "wbeRelevance": "supporting"
+    },
+    {
+      "id": "spike-statistics",
+      "title": "Spike Train Statistics",
+      "description": "Statistical analysis of spike patterns",
+      "suggestedPrereqs": ["spiking-neurons"],
+      "leadsTo": ["neural-coding"],
+      "difficulty": 3,
+      "resources": {
+        "exercises": ["spike-train-analysis", "coefficient-of-variation", "fano-factor"]
+      },
+      "wbeRelevance": "supporting"
+    },
+    {
+      "id": "neural-coding",
+      "title": "Neural Coding Schemes",
+      "description": "How information is encoded in spike patterns",
+      "suggestedPrereqs": ["spike-statistics", "fi-curves"],
+      "leadsTo": ["synaptic-plasticity", "wbe-fidelity"],
+      "difficulty": 4,
+      "resources": {
+        "exercises": ["poisson-spike-generation", "rate-coding", "temporal-coding"]
+      },
+      "wbeRelevance": "core"
+    },
+    {
+      "id": "synaptic-dynamics",
+      "title": "Synaptic Dynamics",
+      "description": "Models of synaptic transmission",
+      "suggestedPrereqs": ["membrane-dynamics"],
+      "leadsTo": ["synaptic-plasticity", "network-dynamics"],
+      "difficulty": 3,
+      "resources": {
+        "exercises": ["exponential-synapse", "alpha-synapse", "epsp-amplitude"]
+      },
+      "wbeRelevance": "core",
+      "computationalCost": "medium"
+    },
+    {
+      "id": "synaptic-integration",
+      "title": "Synaptic Integration",
+      "description": "Combining multiple synaptic inputs",
+      "suggestedPrereqs": ["synaptic-dynamics", "passive-properties"],
+      "leadsTo": ["network-dynamics"],
+      "difficulty": 4,
+      "resources": {
+        "exercises": ["synaptic-integration"]
+      },
+      "wbeRelevance": "core"
+    },
+    {
+      "id": "synaptic-plasticity",
+      "title": "Synaptic Plasticity",
+      "description": "Learning rules and synaptic weight changes",
+      "suggestedPrereqs": ["synaptic-dynamics", "neural-coding"],
+      "leadsTo": ["network-dynamics", "wbe-fidelity"],
+      "difficulty": 4,
+      "resources": {
+        "exercises": ["stdp-rule", "stdp-window"]
+      },
+      "wbeRelevance": "core"
+    },
+    {
+      "id": "network-dynamics",
+      "title": "Network Dynamics",
+      "description": "Behavior of interconnected neurons",
+      "suggestedPrereqs": ["spiking-neurons", "synaptic-integration"],
+      "leadsTo": ["wbe-scaling"],
+      "difficulty": 4,
+      "resources": {
+        "exercises": []
+      },
+      "wbeRelevance": "core",
+      "computationalCost": "high"
+    },
+    {
+      "id": "numerical-methods-intro",
+      "title": "Numerical Integration Basics",
+      "description": "Basic methods for solving differential equations",
+      "suggestedPrereqs": ["basic-electrophysics"],
+      "leadsTo": ["advanced-numerical-methods", "simulation-performance"],
+      "difficulty": 4,
+      "resources": {
+        "exercises": ["euler-method", "timestep-selection"]
+      },
+      "wbeRelevance": "core",
+      "computationalCost": "low"
+    },
+    {
+      "id": "advanced-numerical-methods",
+      "title": "Advanced Numerical Methods",
+      "description": "Higher-order integration and stability analysis",
+      "suggestedPrereqs": ["numerical-methods-intro"],
+      "leadsTo": ["simulation-performance"],
+      "difficulty": 5,
+      "resources": {
+        "exercises": ["runge-kutta-implementation", "numerical-stability-analysis"]
+      },
+      "wbeRelevance": "supporting"
+    },
+    {
+      "id": "simulation-performance",
+      "title": "Simulation Performance",
+      "description": "Computational cost and efficiency of neural simulations",
+      "suggestedPrereqs": ["numerical-methods-intro", "spiking-neurons"],
+      "leadsTo": ["wbe-scaling", "wbe-parallelization"],
+      "difficulty": 4,
+      "resources": {
+        "exercises": ["computational-cost-analysis"]
+      },
+      "wbeRelevance": "core",
+      "computationalCost": "high"
+    },
+    {
+      "id": "wbe-neuron-models",
+      "title": "WBE Neuron Model Selection",
+      "description": "Comparing neuron models for WBE applications",
+      "suggestedPrereqs": ["spiking-neurons", "simulation-performance"],
+      "leadsTo": ["wbe-fidelity", "wbe-scaling"],
+      "difficulty": 4,
+      "resources": {
+        "exercises": ["neuron-model-complexity"]
+      },
+      "wbeRelevance": "core",
+      "computationalCost": "high"
+    },
+    {
+      "id": "wbe-scaling",
+      "title": "WBE Scaling Analysis",
+      "description": "Computational requirements for scaling to whole brain",
+      "suggestedPrereqs": ["wbe-neuron-models", "simulation-performance"],
+      "leadsTo": ["wbe-parallelization", "wbe-requirements"],
+      "difficulty": 5,
+      "resources": {
+        "exercises": ["scaling-analysis"]
+      },
+      "wbeRelevance": "core",
+      "computationalCost": "high"
+    },
+    {
+      "id": "wbe-parallelization",
+      "title": "WBE Parallelization",
+      "description": "Parallel computation strategies for WBE",
+      "suggestedPrereqs": ["wbe-scaling", "simulation-performance"],
+      "leadsTo": ["wbe-requirements"],
+      "difficulty": 5,
+      "resources": {
+        "exercises": ["parallelization-potential"]
+      },
+      "wbeRelevance": "core",
+      "computationalCost": "high"
+    },
+    {
+      "id": "wbe-fidelity",
+      "title": "WBE Fidelity Requirements",
+      "description": "Determining necessary level of biological detail",
+      "suggestedPrereqs": ["wbe-neuron-models", "neural-coding", "synaptic-plasticity"],
+      "leadsTo": ["wbe-requirements"],
+      "difficulty": 5,
+      "resources": {
+        "exercises": ["fidelity-tradeoffs"]
+      },
+      "wbeRelevance": "core"
+    },
+    {
+      "id": "wbe-requirements",
+      "title": "Whole Brain Emulation Requirements",
+      "description": "Complete analysis of WBE computational and theoretical requirements",
+      "suggestedPrereqs": ["wbe-scaling", "wbe-parallelization", "wbe-fidelity"],
+      "leadsTo": [],
+      "difficulty": 5,
+      "resources": {
+        "exercises": ["wbe-computational-requirements"]
+      },
+      "wbeRelevance": "core",
+      "computationalCost": "high"
+    }
+  ],
+  "edges": [
+    { "from": "basic-electrophysics", "to": "membrane-time-constant", "type": "prerequisite", "strength": 0.9 },
+    { "from": "membrane-time-constant", "to": "membrane-dynamics", "type": "prerequisite", "strength": 0.9 },
+    { "from": "membrane-dynamics", "to": "passive-properties", "type": "prerequisite", "strength": 0.8 },
+    { "from": "passive-properties", "to": "spiking-neurons", "type": "prerequisite", "strength": 0.9 },
+    { "from": "spiking-neurons", "to": "spike-statistics", "type": "prerequisite", "strength": 0.7 },
+    { "from": "spiking-neurons", "to": "fi-curves", "type": "prerequisite", "strength": 0.8 },
+    { "from": "spike-statistics", "to": "neural-coding", "type": "prerequisite", "strength": 0.7 },
+    { "from": "fi-curves", "to": "neural-coding", "type": "prerequisite", "strength": 0.7 },
+    { "from": "membrane-dynamics", "to": "synaptic-dynamics", "type": "prerequisite", "strength": 0.8 },
+    { "from": "synaptic-dynamics", "to": "synaptic-integration", "type": "prerequisite", "strength": 0.8 },
+    { "from": "passive-properties", "to": "synaptic-integration", "type": "prerequisite", "strength": 0.7 },
+    { "from": "synaptic-dynamics", "to": "synaptic-plasticity", "type": "prerequisite", "strength": 0.7 },
+    { "from": "neural-coding", "to": "synaptic-plasticity", "type": "prerequisite", "strength": 0.6 },
+    { "from": "spiking-neurons", "to": "network-dynamics", "type": "prerequisite", "strength": 0.8 },
+    { "from": "synaptic-integration", "to": "network-dynamics", "type": "prerequisite", "strength": 0.8 },
+    { "from": "basic-electrophysics", "to": "numerical-methods-intro", "type": "prerequisite", "strength": 0.6 },
+    { "from": "numerical-methods-intro", "to": "advanced-numerical-methods", "type": "prerequisite", "strength": 0.8 },
+    { "from": "numerical-methods-intro", "to": "simulation-performance", "type": "prerequisite", "strength": 0.7 },
+    { "from": "spiking-neurons", "to": "simulation-performance", "type": "prerequisite", "strength": 0.7 },
+    { "from": "spiking-neurons", "to": "wbe-neuron-models", "type": "prerequisite", "strength": 0.8 },
+    { "from": "simulation-performance", "to": "wbe-neuron-models", "type": "prerequisite", "strength": 0.8 },
+    { "from": "wbe-neuron-models", "to": "wbe-scaling", "type": "prerequisite", "strength": 0.9 },
+    { "from": "simulation-performance", "to": "wbe-scaling", "type": "prerequisite", "strength": 0.8 },
+    { "from": "wbe-scaling", "to": "wbe-parallelization", "type": "prerequisite", "strength": 0.9 },
+    { "from": "simulation-performance", "to": "wbe-parallelization", "type": "prerequisite", "strength": 0.7 },
+    { "from": "wbe-neuron-models", "to": "wbe-fidelity", "type": "prerequisite", "strength": 0.8 },
+    { "from": "neural-coding", "to": "wbe-fidelity", "type": "prerequisite", "strength": 0.7 },
+    { "from": "synaptic-plasticity", "to": "wbe-fidelity", "type": "prerequisite", "strength": 0.6 },
+    { "from": "wbe-scaling", "to": "wbe-requirements", "type": "prerequisite", "strength": 1.0 },
+    { "from": "wbe-parallelization", "to": "wbe-requirements", "type": "prerequisite", "strength": 1.0 },
+    { "from": "wbe-fidelity", "to": "wbe-requirements", "type": "prerequisite", "strength": 1.0 },
+    { "from": "spike-statistics", "to": "fi-curves", "type": "related", "strength": 0.6 },
+    { "from": "synaptic-dynamics", "to": "membrane-dynamics", "type": "related", "strength": 0.7 },
+    { "from": "numerical-methods-intro", "to": "membrane-dynamics", "type": "related", "strength": 0.5 },
+    { "from": "network-dynamics", "to": "wbe-scaling", "type": "related", "strength": 0.6 }
+  ]
+}
